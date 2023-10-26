@@ -5,3 +5,9 @@ Currently, intelligent agents are limited to chat-based (eg. ChatGPT) systems th
 <p align="center">
   <img src="https://static.wixstatic.com/media/d87172_81da6d6eadb84bf9bf9980e4756b9b15~mv2.png" alt="AI ECS.png"/>
 </p>
+
+Prefetching is a technique used by processors to boost execution performance by fetching data from RAM (slow) to cache (fast) before it is actually needed. All modern hardware chips can detect patterns in memory access. ECS engines, including Arete, take advantage of this by laying out data efficiently and predictably. Without prefetching, the CPU will literally stall on RAM access if not present in the cache, resulting in lower performance.
+
+<p align="center">
+  <img src="https://static.wixstatic.com/media/d87172_aef8836bd6224b1f8cd0071d2f4510e7~mv2.png" alt="AI ECS.png"/>
+</p>
