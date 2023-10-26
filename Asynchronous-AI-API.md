@@ -4,3 +4,7 @@ The state-of-the-art for AI in games today is essentially chatbots which cannot 
 This leads to two problems. The first is that these queries need to be made efficient, so that they finish in a reasonable time. ECS is a natural fit for this problem. Components make data easily queryable, and data is laid out in a predictable and efficient manner. The second problem is that, even when efficient, queries can take an unpredictable amount of time to run, and if the AI model is reasonably complex it will be running asynchronously in its own process or even on the cloud. Queries need access to the game state at arbitrary intervals in order to execute, but pausing the world to allow this would result in game-breaking frame stuttering. 
 
 Arete already solves the first problem neatly, simply by way of utilizing a data-oriented architecture. The second problem is more challenging, but Arete was designed with this type of problem in mind – it is also an issue for the parallel execution of fixed-timestep systems like physics and networking. We plan to expand on this feature and expose a dedicated API designed to take asynchronous queries and neatly execute them, all while maintaining game performance and frame timing.
+
+<p align="center">
+  <img src="https://static.wixstatic.com/media/d87172_ceaae37b5ecf4ce59d52d3648e5a09f0~mv2.png"/>
+</p>
