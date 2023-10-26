@@ -5,7 +5,7 @@
 * [Multithreading](https://github.com/aretegames/arete-engine/wiki/Multithreading)
 * [Platforms](https://github.com/aretegames/arete-engine/wiki/Platforms)
 ### [<u>Future Features Overview</u>](https://github.com/aretegames/arete-engine/wiki/Future-Features-Overview)
+* [Full-frame task graphs](https://github.com/aretegames/arete-engine/wiki/Full%E2%80%90frame-task-graphs)
 * [Cross-compiled CPU GPU code](https://github.com/aretegames/arete-engine/wiki/Cross%E2%80%90compiled-CPU-GPU-code)
 * [Asynchronous AI API](https://github.com/aretegames/arete-engine/wiki/Asynchronous-AI-API)
-* [Multithreading](https://github.com/aretegames/arete-engine/wiki/Multithreading)
 ### [<u>Community</u>](https://github.com/aretegames/arete-engine/wiki/Community) 
