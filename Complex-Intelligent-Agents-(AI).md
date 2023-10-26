@@ -7,6 +7,7 @@ Currently, intelligent agents are limited to chat-based (eg. ChatGPT) systems th
   <img src="https://static.wixstatic.com/media/d87172_fe142ab65fee46c3a751f95705257b34~mv2.png" alt="AI ECS.png"/>
 </p>
 
+## Memory
 <p align="center">
   <img src="https://static.wixstatic.com/media/d87172_81da6d6eadb84bf9bf9980e4756b9b15~mv2.png" alt="AI ECS.png"/>
 </p>
