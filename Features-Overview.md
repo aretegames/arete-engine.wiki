@@ -1,0 +1,1 @@
+Arete Engine is a very early-stage game engine. That being said, we have already incorporated some very powerful and innovative features into our game engine.
