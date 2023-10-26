@@ -1,2 +1,2 @@
-## Concept
+## Overview
 In order to fully realize the potential of full-frame task graphs and load balancing, it is important that tasks can be run on both the CPU and the GPU. Arete supports this today, but requires that tasks be written and compiled separately for the CPU (ECS API) and the GPU (compute shaders), which is tedious and error-prone. We eventually plan to support code that can be written once and compiled for both CPU and GPU processing, either by leveraging the exciting work being done on projects like rust-gpu, or a custom scripting language.
