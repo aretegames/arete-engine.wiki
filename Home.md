@@ -14,6 +14,7 @@ This is your primary source for Arete guides and documentation.
 * [Platforms](https://github.com/aretegames/arete-engine/wiki/Platforms)
 ### [<u>Basics<u>](https://github.com/aretegames/arete-engine/wiki/Basics)
 * [Directory Structure](https://github.com/aretegames/arete-engine/wiki/Basics:-Directory-Structure)
+* [ECS](https://github.com/aretegames/arete-engine/wiki/Basics:-ECS)
 ### [<u>Future Features Overview</u>](https://github.com/aretegames/arete-engine/wiki/Future-Features-Overview)
 * [Full-frame task graphs](https://github.com/aretegames/arete-engine/wiki/Full%E2%80%90frame-task-graphs)
 * [Cross-compiled CPU GPU code](https://github.com/aretegames/arete-engine/wiki/Cross%E2%80%90compiled-CPU-GPU-code)
