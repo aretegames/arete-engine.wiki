@@ -1,14 +1,16 @@
 ## Supported platforms
-iOS                                                                                                                                                                     
-Mac                                                                                                                                                                     
-PC                                                                                                                                                                     
-Linux                                                                                                                                                                     
-VR                                                                                                                                                                     
+
+* PC
+* Mac
+* Linux
+* iOS
+* Tethered VR
 
 ## Platforms in development
-Android                                                                                                                                                                   
-Console                                                                                                                                                                   
-Steam Deck                                                                                                                                                                   
 
+* Android
+* Standalone VR
+* Console
+* Steam Deck
 
-If you are a partner or are interested in additional platform support for your project, please contact us via discord or here.
+If you are a partner or are interested in additional platform support for your project, please contact us directly or via Discord.
