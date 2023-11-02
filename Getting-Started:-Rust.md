@@ -1,10 +1,37 @@
 ## Setup
 
+1. [Install Rust](https://www.rust-lang.org/tools/install) (if not already installed).
+
+2. Install VS Code and add the [rust-analyzer extension](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer) for code completion.
+
+3. Download the [latest release](https://github.com/aretegames/arete-engine/releases) of Arete.
+
+4. Extract the release and open the `game-rust/game-module/` folder in VS Code. This is a Rust workspace containing a few different crates:
+    * `game_module`. This is the crate where all gameplay code will live, and where a starter example is provided.
+    * `arete_public`. **Read-only.** This crate defines all the types, components, and resources provided by Arete.
+    * `game_module_macro`. **Read-only.** This crate provides the macros to derive `Component` and `Resource`, as well as the system attributes.
+
+5. Run `run-*.sh` (mac/linux) or `run-win.bat` (windows) to automatically build and run the project.
 
 
 ## ECS Example
 
 ECS programming with Arete is simple. We’ll show first how to spawn a simple cube mesh, and then how to manipulate it.
+
+We want to start with a clean slate, so open `game_module/src/lib.rs` and delete everything so that we're left with just:
+
+```rust
+use arete_public::*;
+use c_str_macro::c_str;
+use game_module_macro::*;
+
+
+// TODO: our code will go here
+
+
+include!(concat!(env!("OUT_DIR"), "/ffi.rs"));
+
+```
 
 To get started, we’ll create a system to spawn the cube. Systems are simple free functions with either the `#[system]` attribute or the `#[system_once]` attribute, which specify the function as a system which will run once per frame, or just once at startup, respectively.
 
