@@ -3,6 +3,8 @@ ECS or “Entity Component System” is a game-programming paradigm that allows 
 
 Rather than tightly coupling game object data and behavior, as you would by using an OOP class, ECS splits up data and behavior into separate “Components” and “Systems”. “Entities” are composed of a collection of components, and systems process entities with specific sets of components.
 
+For an introduction to ECS and how it is used, see [this page](https://github.com/aretegames/arete-engine/wiki/Basics:-ECS).
+
 ## ECS and Data-Oriented Design
 Unlike with classic object-oriented programming, ECS allows game engines to have much more control over how data is stored and processed. When done properly, this can result in huge performance improvements, especially when large entity counts are involved.
 
