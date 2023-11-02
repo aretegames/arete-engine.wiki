@@ -78,7 +78,7 @@ Queries are how we access entities in the world. Queries specify a set of compon
 fn move_cube(mut query: Query<(&mut Transform, &DynamicStaticMesh)>) {
     query.for_each(|(transform, _)| {
         transform.position.x += 1.0;
-    })
+    });
 }
 ```
 
@@ -89,7 +89,7 @@ This works, but if we ran it now, the cube would move very quickly, because we a
 fn move_cube(mut query: Query<(&mut Transform, &DynamicStaticMesh)>, constants: &FrameConstants) {
     query.for_each(|(transform, _)| {
         transform.position.x += constants.delta_time;
-    })
+    });
 }
 ```
 
