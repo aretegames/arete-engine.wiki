@@ -1,4 +1,4 @@
-## Basics
+## Overview
 
 Documentation on how Arete works at a high level.
 
