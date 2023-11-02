@@ -64,19 +64,19 @@ At this point, if we ran the engine we would be able to see our cube. But let’
 
 ```rust
 #[system]
-fn move_cube(mut query: Query<(&DynamicStaticMesh, &mut Transform)>) {}
+fn move_cube(mut query: Query<(&mut Transform, &DynamicStaticMesh)>) {}
 ```
 
-We’ve tagged this function with `#[system]`, which means it will run once per frame. We’ve also added a `Query` input, which specifies `(&DynamicStaticMesh, &mut Transform)` as inputs of its own.
+We’ve tagged this function with `#[system]`, which means it will run once per frame. We’ve also added a `Query` input, which specifies `(&mut Transform, &DynamicStaticMesh)` as inputs of its own.
 
-Queries are how we access entities in the world. Queries specify a set of components, which tells Arete how to match entities with the query. A query will match every entity that has _at least_ the set of input components. In this case, the set of `DynamicStaticMesh` and `Transform` match only the cube we spawned. If the query was simply `Query<&mut Transform>`, without `DynamicStaticMesh`, the query would match both the cube _and_ the camera, which we don't want.
+Queries are how we access entities in the world. Queries specify a set of components, which tells Arete how to match entities with the query. A query will match every entity that has _at least_ the set of input components. In this case, the set of `Transform` and `DynamicStaticMesh` match only the cube we spawned. If the query was simply `Query<&mut Transform>`, without `DynamicStaticMesh`, the query would match both the cube _and_ the camera, which we don't want.
 
 `Query` exposes a number of functions, but in this case we just want to iterate everything that the query matched. To do this, we call `query.for_each()`, which takes a closure with parameters matching `Q`, where `Q` is the query inputs in `Query<Q>`.
 
 ```rust
 #[system]
-fn move_cube(mut query: Query<(&DynamicStaticMesh, &mut Transform)>) {
-    query.for_each(|(_, transform)| {
+fn move_cube(mut query: Query<(&mut Transform, &DynamicStaticMesh)>) {
+    query.for_each(|(transform, _)| {
         transform.position.x += 1.0;
     })
 }
@@ -86,8 +86,8 @@ This works, but if we ran it now, the cube would move very quickly, because we a
 
 ```rust
 #[system]
-fn move_cube(mut query: Query<(&DynamicStaticMesh, &mut Transform)>, constants: &FrameConstants) {
-    query.for_each(|(_, transform)| {
+fn move_cube(mut query: Query<(&mut Transform, &DynamicStaticMesh)>, constants: &FrameConstants) {
+    query.for_each(|(transform, _)| {
         transform.position.x += constants.delta_time;
     })
 }
