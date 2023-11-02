@@ -92,4 +92,4 @@ fn move_cube(mut query: Query<(&DynamicStaticMesh, &mut Transform)>, constants: 
 ```
 
 
-At this point, our cube moves at a nice steady rate of one unit per second. This is a very simple example, but hopefully it shows how simple it is to write ECS code with Arete!
+At this point, our cube moves at a nice steady rate of one unit per second. This is a very simple example, but hopefully it shows how easy it is to write ECS code with Arete!
