@@ -1,4 +1,4 @@
-### [<u>Get Started</u>](https://github.com/aretegames/arete-engine/wiki/Getting-Started)
+### [<u>Getting Started</u>](https://github.com/aretegames/arete-engine/wiki/Getting-Started)
 * [Rust](https://github.com/aretegames/arete-engine/wiki/Getting-Started:-Rust)
 * [C++](https://github.com/aretegames/arete-engine/wiki/Getting-Started:-Cpp)
 ### [<u>Features Overview</u>](https://github.com/aretegames/arete-engine/wiki/Features-Overview)
