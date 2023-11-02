@@ -26,7 +26,7 @@ We want to start with a clean slate, so open `game-cpp/src/game.cpp` and delete 
 
 To get started, we’ll create a system to spawn the cube. Systems are declared with either the `SYSTEM` macro or the `SYSTEM_ONCE` macro, which specify a system which will run once per frame, or just once at startup, respectively.
 
-We want to spawn the cube just once, at startup, so we create a systems with the `SYSTEM_ONCE` macro.
+We want to spawn the cube just once, at startup, so we create a system with the `SYSTEM_ONCE` macro.
 
 ```C++
 SYSTEM_ONCE(init_world) {}
