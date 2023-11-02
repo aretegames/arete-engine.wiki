@@ -32,7 +32,7 @@ We want to spawn the cube just once, at startup, so we create a system with the 
 SYSTEM_ONCE(init_world) {}
 ```
 
-In order to spawn entities, we need access to the Engine resource. Arete works with a form of dependency injection: simply specify the inputs you need access to as parameters, and Arete will do the rest.
+In order to spawn entities, we need access to the `Engine` resource. Arete works with a form of dependency injection: simply specify the inputs you need access to as parameters, and Arete will do the rest.
 
 ```C++
 SYSTEM_ONCE(init_world, const Engine& engine) {
@@ -45,7 +45,7 @@ SYSTEM_ONCE(init_world, const Engine& engine) {
 }
 ```
 
-There are a couple of things happening here. First, we create and initialize two components (structs which implement `Component`): a `Transform` and a `DymamicStaticMesh`. These are the minimum components required to render a static mesh. Then, we pass these components to `engine.spawn()`. This tells the engine to spawn an entity composed of these two components, which effectively spawns our cube.
+There are a couple of things happening here. First, we create and initialize two components (structs which were declared with the `COMPONENT` macro): a `Transform` and a `DymamicStaticMesh`. These components can be found in `arete_public.hpp`, and are the minimum components required to render a static mesh. Then, we pass these components to `engine.spawn()`. This tells the engine to spawn an entity composed of these two components, which effectively spawns our cube.
 
 We can run this now, but if we want to see our cube we need a camera. We do that by spawning a second entity with a `Transform` and a `Camera` component.
 
