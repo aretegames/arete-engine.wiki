@@ -1,3 +1,9 @@
+## Welcome to the Arete Wiki!
+
+This is your primary source for Arete guides and documentation.
+
+## Wiki Guide
+
 ### [<u>Getting Started</u>](https://github.com/aretegames/arete-engine/wiki/Getting-Started)
 * [Rust](https://github.com/aretegames/arete-engine/wiki/Getting-Started:-Rust)
 * [C++](https://github.com/aretegames/arete-engine/wiki/Getting-Started:-Cpp)
