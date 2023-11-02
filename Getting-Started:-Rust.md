@@ -6,7 +6,9 @@
 
 ECS programming with Arete is simple. We’ll show first how to spawn a simple cube mesh, and then how to manipulate it.
 
-To get started, we’ll create a system to spawn the cube. Systems are simple free functions with either the `#[system]` attribute or the `#[system_once]` attribute, which specify the function as a system which will run once per frame, or just once at startup, respectively. We want to spawn the cube just once, at startup, so we create a function and tag it with `#[system_once]`.
+To get started, we’ll create a system to spawn the cube. Systems are simple free functions with either the `#[system]` attribute or the `#[system_once]` attribute, which specify the function as a system which will run once per frame, or just once at startup, respectively.
+
+We want to spawn the cube just once, at startup, so we create a function and tag it with `#[system_once]`.
 
 ```rust
 #[system_once]
