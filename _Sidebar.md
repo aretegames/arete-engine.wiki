@@ -1,5 +1,6 @@
 ### [<u>Get Started</u>](https://github.com/aretegames/arete-engine/wiki/Get-Started)
 * [Setup: Rust](https://github.com/aretegames/arete-engine/wiki/Setup:-Rust)
+* [Setup: C++](https://github.com/aretegames/arete-engine/wiki/Setup:-Cpp)
 ### [<u>Features Overview</u>](https://github.com/aretegames/arete-engine/wiki/Features-Overview)
 * [Unified Memory](https://github.com/aretegames/arete-engine/wiki/Unified-Memory)
 * [ECS](https://github.com/aretegames/arete-engine/wiki/ECS)
