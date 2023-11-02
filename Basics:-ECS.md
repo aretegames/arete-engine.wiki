@@ -16,7 +16,7 @@ Components can be thought of most simply as plain data structs. Components may s
 
 Some examples of common components:
 
-```C
+```C++
 struct Health {
     int hitpoints;
 };
@@ -81,3 +81,59 @@ void apply_velocity_system(Transform& transform, Velocity& velocity) {
 If this function is registered as a system in an ECS engine, it will operate over _every entity_ in the world which has a `Transform` component and a `Velocity` component.
 
 ## ECS with Arete
+
+Now that we understand how ECS works, let's take a look at how it works with Arete's Rust and C++ APIs.
+
+### Components
+
+To declare components in Rust, create a struct which derives the `Component` trait:
+
+```rust
+#[derive(Component)]
+struct Health {
+    hitpoints: i32,
+}
+```
+
+In C++, use the `COMPONENT` macro:
+
+```C++
+COMPONENT(Health) {
+    int hitpoints;
+};
+```
+
+### Entities
+
+Spawning entities in Arete is done via the `Engine` struct.
+
+In Rust, `Engine::spawn()` takes a slice of component references, which is created via the `bundle!()` macro:
+
+```rust
+// spawn an entity with a Transform and Velocity component
+let transform = Transform::default();
+let velocity = Velocity::default();
+engine.spawn(bundle!(&transform, &velocity));
+
+// alternatively...
+engine.spawn(bundle!(
+    &Transform::default(),
+    &Velocity::default(),
+));
+```
+
+In C++, `Engine::spawn()` is a variadic function which can take any number of components.
+
+
+```C++
+// spawn an entity with a Transform and Velocity component
+Transform transform{};
+Velocity velocity{};
+engine.spawn(transform, velocity);
+
+// alternatively...
+engine.spawn(
+    Transform{},
+    Velocity{},
+);
+```
