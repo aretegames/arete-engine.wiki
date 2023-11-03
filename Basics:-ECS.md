@@ -212,7 +212,7 @@ SYSTEM(my_system, const Engine& engine, GameState& game_state) {
 
 Queries are how systems access entities and their components. Queries specify a set of components, which determines the entities they will access.
 
-In Rust:
+Rust:
 
 ```rust
 #[system]
@@ -230,6 +230,8 @@ fn system_b(my_query: Query<(&mut Transform, &Velocity)>) {
     });
 }
 ```
+
+C++:
 
 ```C++
 SYSTEM(system_a, Query<const Transform&> my_query) {
