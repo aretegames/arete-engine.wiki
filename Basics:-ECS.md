@@ -103,9 +103,32 @@ COMPONENT(Health) {
 };
 ```
 
+### Resources
+
+Arete (and many other ECS engines) provides a second type of data building block in addition to components: "resources". They are declared just like components, but there always exists one global instance of the resource, and resources may **not** be assigned to entities.
+
+Resources can be thought of as safe global variables.
+
+In Rust:
+
+```rust
+#[derive(Resource)]
+struct GameState {
+    score: i32,
+}
+```
+
+In C++:
+
+```C++
+RESOURCE(GameState) {
+    int score;
+};
+```
+
 ### Entities
 
-Spawning entities in Arete is done via the `Engine` struct.
+Spawning entities in Arete is done via the `Engine` resource.
 
 In Rust, `Engine::spawn()` takes a slice of component references, which is created via the `bundle!()` macro:
 
@@ -122,7 +145,7 @@ engine.spawn(bundle!(
 ));
 ```
 
-In C++, `Engine::spawn()` is a variadic function which can take any number of components.
+In C++, `Engine::spawn()` is a variadic function which can take any number of components:
 
 
 ```C++
@@ -137,3 +160,80 @@ engine.spawn(
     Velocity{},
 );
 ```
+
+### Systems
+
+Arete provides two types of systems:
+* **system**, a function which runs once per frame.
+* **system once**, a function which runs only once, when the engine starts.
+
+In Rust, functions are interpreted as systems when tagged with the `#[system]` and `#[system_once]` attributes.
+
+```rust
+#[system]
+fn my_system() {}
+
+#[system_once]
+fn my_startup_system() {}
+```
+
+In C++, use the `SYSTEM` and `SYSTEM_ONCE` macros, which declare functions when expanded.
+
+```C++
+SYSTEM(my_system) {}
+
+SYSTEM_ONCE(my_startup_system) {}
+```
+
+Arete's Rust and C++ tooling is set up to work with a form of dependency injection. Any system inputs may simply be declared as parameters, and the tooling will provide the correct inputs at runtime.
+
+```rust
+#[system]
+fn my_system(engine: &Engine) {}
+```
+
+```C++
+SYSTEM(my_system, const Engine& engine) {}
+```
+
+**Systems may only take resource references and queries as input.**
+
+### Queries
+
+Queries are how systems access entities and their components. They are only ever valid as system inputs.
+
+Queries specify a set of components, which determines the entities they will access.
+
+In Rust:
+
+```rust
+#[system]
+fn system_a(my_query: Query<&Transform>) {
+    my_query.for_each(|transform| {
+        // runs for each entity with a transform component
+    });
+}
+
+#[system]
+fn system_b(my_query: Query<(&mut Transform, &Velocity)>) {
+    my_query.for_each(|transform, velocity| {
+        // runs for each entity with a transform and a velocity component
+    });
+}
+```
+
+```C++
+SYSTEM(system_a, Query<const Transform&> my_query) {
+    my_query.for_each([](const Transform& transform) {
+        // runs for each entity with a transform component
+    });
+}
+
+SYSTEM(system_b, Query<Transform&, const Velocity&> my_query) {
+    my_query.for_each([](Transform& transform, const Velocity& velocity) {
+        // runs for each entity with a transform and a velocity component
+    });
+}
+```
+
+**The mutability/const-ness of query inputs is important**, and helps Arete to build the system execution graph (including parallel system execution, see [multithreading](https://github.com/aretegames/arete-engine/wiki/Multithreading)).
