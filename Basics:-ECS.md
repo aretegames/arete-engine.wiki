@@ -167,6 +167,8 @@ Arete provides two types of systems:
 * **system**, a function which runs once per frame.
 * **system once**, a function which runs only once, when the engine starts.
 
+#### Declaring systems
+
 In Rust, functions are interpreted as systems when tagged with the `#[system]` and `#[system_once]` attributes.
 
 ```rust
@@ -185,15 +187,23 @@ SYSTEM(my_system) {}
 SYSTEM_ONCE(my_startup_system) {}
 ```
 
-Arete's Rust and C++ tooling is set up to work with a form of dependency injection. Any system inputs may simply be declared as parameters, and the tooling will provide the correct inputs at runtime.
+#### System inputs
+
+Arete's tooling is set up to work like dependency injection: simply declare any desired system inputs as parameters, and the tooling will provide the correct inputs at runtime.
 
 ```rust
 #[system]
-fn my_system(engine: &Engine) {}
+fn my_system(engine: &Engine, game_state: &mut GameState) {
+    // We now have access to Engine and GameState!
+    // Because we asked for &mut GameSate, we may modify it
+}
 ```
 
 ```C++
-SYSTEM(my_system, const Engine& engine) {}
+SYSTEM(my_system, const Engine& engine, GameState& game_state) {
+    // We now have access to Engine and GameState!
+    // Because we asked for non-const GameSate, we may modify it
+}
 ```
 
 **Systems may only take resource references and queries as input.**
@@ -218,6 +228,7 @@ fn system_a(my_query: Query<&Transform>) {
 fn system_b(my_query: Query<(&mut Transform, &Velocity)>) {
     my_query.for_each(|transform, velocity| {
         // runs for each entity with a transform and a velocity component
+        // we may modify the transform
     });
 }
 ```
@@ -232,8 +243,9 @@ SYSTEM(system_a, Query<const Transform&> my_query) {
 SYSTEM(system_b, Query<Transform&, const Velocity&> my_query) {
     my_query.for_each([](Transform& transform, const Velocity& velocity) {
         // runs for each entity with a transform and a velocity component
+        // we may modify the transform
     });
 }
 ```
 
-**The mutability/const-ness of query inputs is important**, and helps Arete to build the system execution graph (including parallel system execution, see [multithreading](https://github.com/aretegames/arete-engine/wiki/Multithreading)).
+**The mutability/const-ness of system and query inputs is important**, and helps Arete to build the system execution graph (including parallel system execution, see [multithreading](https://github.com/aretegames/arete-engine/wiki/Multithreading)).
