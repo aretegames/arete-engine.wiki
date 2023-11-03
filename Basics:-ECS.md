@@ -210,9 +210,7 @@ SYSTEM(my_system, const Engine& engine, GameState& game_state) {
 
 ### Queries
 
-Queries are how systems access entities and their components. They are only ever valid as system inputs.
-
-Queries specify a set of components, which determines the entities they will access.
+Queries are how systems access entities and their components. Queries specify a set of components, which determines the entities they will access.
 
 In Rust:
 
