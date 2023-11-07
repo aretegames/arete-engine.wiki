@@ -13,7 +13,7 @@ Traditional game engine architecture requires that each processor maintains its 
   <img src="https://static.wixstatic.com/media/99c35e_d35302edeb9c4be38f1f2ef657f4a5cb~mv2.png" alt="Traditional Architecture vs Unified Memory Architecture"/>
 </p>
 
-## Load Balancing
+## Load Balancing (in development)
 One of the main optimization opportunities that arises from a unified memory architecture is load balancing, i.e. the ability to move work between the CPU and the GPU dynamically, even on a frame-to-frame basis. Because data is in a location and layout that both processors can access, it is trivially possible to have either processor run tasks that operate on the data. With traditional engines, this is not possible, because the CPU or the GPU may not have access to all the data required to run certain tasks.
 
 An example of this is already implemented in Arete with render culling, a task which determines which objects are visible on screen and need to be drawn. Arete allows this task to run either on the CPU or the GPU, depending on whatever the current system bottleneck is. If the CPU is the current system bottleneck, Arete will move culling to the GPU, thus better balancing system load and increasing overall FPS. Arete even allows culling to be balanced on discrete memory systems.
