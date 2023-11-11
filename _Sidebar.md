@@ -9,6 +9,8 @@
 ### [<u>Basics<u>](https://github.com/aretegames/arete-engine/wiki/Basics)
 * [Directory Structure](https://github.com/aretegames/arete-engine/wiki/Basics:-Directory-Structure)
 * [ECS](https://github.com/aretegames/arete-engine/wiki/Basics:-ECS)
+### [<u>Advanced<u>](https://github.com/aretegames/arete-engine/wiki/Advanced)
+* [Module C API](https://github.com/aretegames/arete-engine/wiki/Advanced:-Module-C-API)
 ### [<u>Future Features Overview</u>](https://github.com/aretegames/arete-engine/wiki/Future-Features-Overview)
 * [Full-frame task graphs](https://github.com/aretegames/arete-engine/wiki/Full%E2%80%90frame-task-graphs)
 * [Cross-compiled CPU GPU code](https://github.com/aretegames/arete-engine/wiki/Cross%E2%80%90compiled-CPU-GPU-code)
