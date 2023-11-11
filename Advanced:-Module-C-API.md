@@ -79,3 +79,77 @@ enum ComponentType {
 This function assigns the 16-bit integer ID for each component or resource. It is called at module load-time, before any systems processing occurs. Typically the module will store the ID in a global variable for each component, so that it may be simply accessed from anywhere.
 
 **It is important to set the ID for _any_ component or resource used by the module, not only the ones defined by the module.** This includes engine-provided components like `Transform`. Without doing so, calling functions such as `engine.spawn()` with externally-defined components like `Transform` would result in UB. Our Rust and C++ codegen solves this by simply setting the entity ID for every engine-provided component, in addition to module-defined components.
+
+This function should ignore calls with unknown string ids.
+
+#### `int32_t resource_init(const char* string_id, void* val)`
+
+This function default-initializes resources in-place. You may assume that `val` points to a properly sized and aligned piece of uninitialized memory.
+
+This function returns 0 on success, or non-zero on error.
+
+#### `size_t systems_len()`
+
+Returns the number of systems declared in the module.
+
+#### `bool system_is_once(size_t system_index)`
+
+Returns true if a system is a "system once", which means it should only run once at module load-time, after the module is initialized.
+
+#### `system_fn_ptr system_fn(size_t system_index)`
+
+Returns a function pointer to a system function, where `system_fn_ptr` is:
+
+```
+typedef int32_t (*system_fn_ptr)(void**);
+```
+
+System function pointers should be returned in their desired run order. This order **must be consistent** with the `system_index` parameter for all `system_arg_*` functions as well.
+
+The function pointed to by `system_fn_ptr` takes an array of pointers as its argument, and returns 0 if the function executed successfully.
+
+The array of pointers corresponds to the system's inputs, in their declared order (see `system_arg_*` functions). Each pointer in the array is either a pointer to a resource, or a query handle. These are the only two kinds of inputs which systems are allowed to take.
+
+#### `size_t system_args_len(size_t system_index)`
+
+Returns the number of arguments for a given system.
+
+#### `ArgType system_arg_type(size_t system_index, size_t arg_index)`
+
+Returns the type of argument for the given system input, as defined by:
+
+```
+enum ArgType {
+    ArgTypeDataAccessMut, // mutable access to a component/resource
+    ArgTypeDataAccessRef, // const access to a component/resource
+    ArgTypeQuery,         // a query
+};
+```
+
+Systems may not take pointers to components as input. Returning `ArgTypeDataAccessMut` or `ArgTypeDataAccessRef` assumes access to a resource.
+
+**The mutablility of resource data accesses must be accurate and respected by systems.** Not doing so will result in UB, and lead to an incorrect determination of system execution ordering/dependencies inside Arete.
+
+#### `const char* system_arg_component(size_t system_index, size_t arg_index)`
+
+Returns the resource string identifier for the given system input.
+
+This function will _not_ be called for query input types.
+
+#### `size_t system_query_args_len(size_t system_index, size_t arg_index)`
+
+Returns the number of arguments for the given system query input.
+
+This function will _not_ be called for data access input types.
+
+#### `ArgType system_query_arg_type(size_t system_index, size_t arg_index, size_t query_index)`
+
+Returns the type of argument for a given query input.
+
+Queries may only take pointers to components as input. Queries may not take pointers to references or specify additional queries. `ArgTypeDataAccessMut` and `ArgTypeDataAccessRef` are the only valid return types for this function, which are assumed to be accesses to a component.
+
+**The mutablility of component data accesses must be accurate and respected by queries.** Not doing so will result in UB, and lead to an incorrect determination of system execution ordering/dependencies inside Arete.
+
+#### `const char* system_query_arg_component(size_t system_index, size_t arg_index, size_t query_index)`
+
+Returns the component string identifier for the given query's input.
