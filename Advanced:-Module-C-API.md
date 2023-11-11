@@ -153,3 +153,70 @@ Queries may only take pointers to components as input. Queries may not take poin
 #### `const char* system_query_arg_component(size_t system_index, size_t arg_index, size_t query_index)`
 
 Returns the component string identifier for the given query's input.
+
+#### `void set_callback_fn(CallbackType callback_type, const void* callback)`
+
+This function provides all the engine callback functions to the module. `callback` is the function pointer for the given `callback_type`.
+
+This function is called for each callback function at module load-time, before any systems processing occurs. Typically the module will store the function pointers in global variables, so that they may be simply accessed from anywhere.
+
+The callback function types and definitions are listed exhaustively here. For each query callback, the first parameter is the `void*` query handle passed to system functions, as part of their input array of pointers.
+
+```C
+enum CallbackType {
+    CallbackTypeQueryGetFn,
+    CallbackTypeQueryGetMutFn,
+    CallbackTypeQueryGetFirstFn,
+    CallbackTypeQueryGetFirstMutFn,
+    CallbackTypeQueryForEachFn,
+    CallbackTypeQueryParForEachFn,
+};
+
+
+/// Gets the requested component for an entity in this query (read-only).
+/// Returns the pointer to the requested component. If the lookup failed (i.e. the entity
+/// does not exist in this query), the pointer will be null.
+const void* (*QueryGetFn)(const void*, EntityId, ComponentId);
+
+/// Gets the requested component for an entity in this query (writable).
+/// Returns the pointer to the requested component. If the lookup failed (i.e. the entity
+/// does not exist in this query), the pointer will be null.
+void* (*QueryGetMutFn)(void*, EntityId, ComponentId);
+
+/// Gets the requested component for the first entity in query (read-only). This can be useful
+/// when the query covers only a single entity.
+/// Returns the pointer to the requested component. If the lookup failed (i.e. the entity
+/// does not exist in this query), the pointer will be null.
+const void* (*QueryGetFirstFn)(const void*, ComponentId);
+
+/// Gets the requested component for the first entity in query (writable). This can be useful
+/// when the query covers only a single entity.
+/// Returns the pointer to the requested component. If the lookup failed (i.e. the entity
+/// does not exist in this query), the pointer will be null.
+void* (*QueryGetFirstMutFn)(void*, ComponentId);
+
+/// Iterates over all entities in this query by calling the QueryForEachCallback function
+/// pointer once per entity.
+///
+/// Callbacks will be called sequentially on the same thread as the calling thread.
+///
+/// The third parameter is an optional pointer to user data, and is passed to the query callback. 
+void (*QueryForEachFn)(void*, QueryForEachCallback, void*);
+
+/// This function works exactly like system function pointers, with the addition of user data.
+/// The first parameter is an array of pointers to components.
+typedef int (*QueryForEachCallback)(void**, void*);
+
+/// Iterates over all entities in this query by calling the QueryParForEachCallback function
+/// pointer once per entity.
+///
+/// This version of for-each will be run in parallel and can provide significant performance improvements.
+///
+/// The third parameter is an optional pointer to user data, and is passed to the query callback.
+/// User data *must not* be mutated, unless done so atomically. This will result in a data race!
+void (*QueryParForEachFn)(void*, QueryParForEachCallback, const void*);
+
+/// This function works exactly like system function pointers, with the addition of user data.
+/// The first parameter is an array of pointers to components.
+typedef int (*QueryParForEachCallback)(void**, const void*);
+```
