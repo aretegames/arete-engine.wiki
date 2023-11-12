@@ -1,6 +1,6 @@
 ## Overview
 
-Every module compiled for Arete, whether dynamically or statically, must expose a set of functions which allow Arete to load the module and execute its systems. These functions conform to the C ABI. This allows different languages to all work with Arete.
+Every module compiled for Arete, whether dynamic or static, must expose a set of functions which allow Arete to load the module and execute its systems. These functions conform to the C ABI. This allows different languages to all work with Arete.
 
 **Users are not expected to manually implement this API!** Typically, tooling for specific languages will generate functions for the C API automatically, each time the module is built.
 
