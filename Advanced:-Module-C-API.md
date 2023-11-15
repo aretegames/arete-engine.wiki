@@ -30,13 +30,13 @@ Components and resources are identified uniquely in two ways.
 
 Components and resources are statically assigned a unique string identifier.
 
-Our convention has been to have identifiers (CamelCase) namespaced by their module (snake case), so that the complete string ID is: `module_name::ComponentName`.
+Our convention has been to have identifiers (CamelCase) namespaced by their module (snake_case), so that the complete string ID is: `module_name::ComponentName`.
 
 #### Integer ID
 
 String identifiers would be too slow for identifying components and resources at runtime, so they are additionally assigned a unique, 16-bit integer ID. This ID cannot be determined statically, so it is set by the engine when it loads the module.
 
-How this ID is stored in the module is implementation-dependent. For our C++ and Rust codegen, the ID is stored in a global variable and assigned at module load-time (see `set_component_id`).
+How this ID is stored in the module is implementation-dependent. For our C++ and Rust codegen, the ID is stored in a global variable which is assigned at module load-time (see `set_component_id`).
 
 ### API
 
